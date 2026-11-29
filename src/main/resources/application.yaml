@@ -19,14 +19,23 @@ spring:
     driver-class-name: org.postgresql.Driver
 
   jpa:
+    open-in-view: false
     hibernate:
-      ddl-auto: update
-    show-sql: true
+      ddl-auto: validate
     properties:
       hibernate:
         format_sql: true
 
+  flyway:
+    enabled: true
+
 identity:
   authentication:
-    max-failed-attempts: 5 # максимальное количество последовательных неудачных попыток;
-    lock-duration: 15m # продолжительность временной блокировки
+    max-failed-attempts: 5
+    lock-duration: 15m
+
+  jwt:
+    issuer: emarket-identity-service
+    access-token-ttl: 10m
+    private-key-location: ${IDENTITY_JWT_PRIVATE_KEY}
+    public-key-location: ${IDENTITY_JWT_PUBLIC_KEY}
