@@ -2,6 +2,7 @@ package com.gmail.alexei28.emarket.identity.service.entity;
 
 import jakarta.persistence.*;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Locale;
 import java.util.UUID;
@@ -63,6 +64,28 @@ public class IdentityUser {
             throw new IllegalArgumentException("Email must not be blank");
         }
         return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    public void recordFailedLoginAttempt(int maxFailedAttempts, Duration lockDuration, Instant now) {
+        this.failedLoginAttempts++;
+        if (this.failedLoginAttempts >= maxFailedAttempts) {
+            this.lockedUntil = now.plus(lockDuration);
+            this.failedLoginAttempts = 0;
+        }
+    }
+
+    public boolean isTemporarilyLocked(Instant now) {
+        return lockedUntil != null && lockedUntil.isAfter(now);
+    }
+
+    public void recordSuccessfulLogin(Instant loginTime) {
+        this.lastLoginAt = loginTime;
+        resetFailedLoginAttempts();
+    }
+
+    public void resetFailedLoginAttempts() {
+        this.failedLoginAttempts = 0;
+        this.lockedUntil = null;
     }
 
     @PrePersist
