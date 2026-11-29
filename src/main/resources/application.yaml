@@ -26,3 +26,7 @@ spring:
       hibernate:
         format_sql: true
 
+identity:
+  authentication:
+    max-failed-attempts: 5 # максимальное количество последовательных неудачных попыток;
+    lock-duration: 15m # продолжительность временной блокировки
