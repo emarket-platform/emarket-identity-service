@@ -12,3 +12,30 @@ spring:
     ansi:
       enabled: always # Включить поддержку ANSI
 
+  datasource:
+    url: jdbc:postgresql://localhost:5433/emarket_identity
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+
+identity:
+  authentication:
+    max-failed-attempts: 5
+    lock-duration: 15m
+
+  jwt:
+    issuer: emarket-identity-service
+    access-token-ttl: 10m
+    private-key-location: ${IDENTITY_JWT_PRIVATE_KEY}
+    public-key-location: ${IDENTITY_JWT_PUBLIC_KEY}
