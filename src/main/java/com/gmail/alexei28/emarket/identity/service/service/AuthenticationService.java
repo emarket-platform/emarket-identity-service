@@ -52,9 +52,7 @@ public class AuthenticationService {
     }
 
     @Transactional
-    public AuthenticationResponse authenticate(
-            AuthenticationRequest request
-    ) {
+    public AuthenticationResponse authenticate(AuthenticationRequest request) {
         String email = normalizeEmail(request.email());
 
         IdentityUser user = identityUserRepository
