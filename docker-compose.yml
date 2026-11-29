@@ -1,0 +1,27 @@
+# Запустить PostgreSQL
+#  docker compose up -d
+
+# Остановить контейнер и удалить Volume
+# docker compose down -v
+
+# Посмотреть логи PostgreSQL
+#  docker compose logs -f identity-db
+
+# Подключиться к PostgreSQL внутри контейнера
+# docker exec -it emarket-identity-db psql -U postgres -d emarket_identity
+services:
+  identity-db:
+    image: postgres:18
+    container_name: emarket-identity-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: emarket_identity
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - identity-db-data:/var/lib/postgresql
+
+volumes:
+  identity-db-data:
