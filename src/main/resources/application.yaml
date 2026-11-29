@@ -1,0 +1,14 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: emarket-identity-service
+
+  profiles:
+    default: local
+
+  output:
+    ansi:
+      enabled: always # Включить поддержку ANSI
+
