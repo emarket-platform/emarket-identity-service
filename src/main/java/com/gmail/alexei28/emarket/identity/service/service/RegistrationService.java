@@ -20,6 +20,12 @@ public class RegistrationService {
         this.verificationService = verificationService;
     }
 
+    /*
+    Все три операции выполняются в одной транзакции:
+      1. Создание IdentityUser.
+      2. Создание EmailVerificationToken.
+      3. Создание OutboxEvent.
+    */
     @Transactional
     public void register(RegistrationRequest request) {
 

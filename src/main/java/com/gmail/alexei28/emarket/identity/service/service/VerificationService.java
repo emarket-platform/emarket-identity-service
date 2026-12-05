@@ -38,7 +38,13 @@ public class VerificationService {
                 );
         tokenRepository.save(token);
         outboxService.addEvent(
-                EmailVerificationRequestedEvent.create(user.getId(), user.getEmail(), rawToken)
+                user.getId(),
+                EmailVerificationRequestedEvent.create(
+                        user.getId(),
+                        user.getEmail(),
+                        rawToken
+                ),
+                "EMAIL_VERIFICATION_REQUESTED"
         );
     }
 
