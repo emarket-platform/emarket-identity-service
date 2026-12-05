@@ -2,9 +2,10 @@ package com.gmail.alexei28.emarket.identity.service.service;
 
 import com.gmail.alexei28.emarket.identity.service.dto.request.RegistrationRequest;
 import com.gmail.alexei28.emarket.identity.service.entity.IdentityUser;
+import com.gmail.alexei28.emarket.identity.service.exception.EmailAlreadyRegisteredException;
 import com.gmail.alexei28.emarket.identity.service.repository.IdentityUserRepository;
-import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Locale;
 
@@ -22,23 +23,13 @@ public class RegistrationService {
 
     @Transactional
     public void register(RegistrationRequest request) {
-
         String email = normalizeEmail(request.email());
-
         if (userRepository.existsByEmail(email)) {
-            return;
+            throw new EmailAlreadyRegisteredException();
         }
-
-        String passwordHash =
-                passwordHashService.hash(request.password());
-
-        IdentityUser user = IdentityUser.create(
-                email,
-                passwordHash
-        );
-
+        String passwordHash = passwordHashService.hash(request.password());
+        IdentityUser user = IdentityUser.create(email, passwordHash);
         userRepository.saveAndFlush(user);
-
         verificationService.createVerification(user);
     }
 

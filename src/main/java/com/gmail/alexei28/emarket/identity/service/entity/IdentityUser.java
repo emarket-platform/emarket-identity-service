@@ -61,7 +61,6 @@ public class IdentityUser {
 
     public static IdentityUser create(String email, String passwordHash) {
         var user = new IdentityUser();
-        user.id = UUID.randomUUID();
         user.email = email;
         user.passwordHash = passwordHash;
         user.accountStatus = AccountStatus.PENDING_VERIFICATION;
