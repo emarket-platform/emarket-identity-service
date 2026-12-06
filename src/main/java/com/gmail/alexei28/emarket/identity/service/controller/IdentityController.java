@@ -39,12 +39,8 @@ public class IdentityController {
     }
 
     @PostMapping("/authenticate")
-    public ResponseEntity<AuthenticationResponse> authenticate(
-            @Valid @RequestBody AuthenticationRequest request
-    ) {
-        AuthenticationResponse response =
-                authenticationService.authenticate(request);
-
+    public ResponseEntity<AuthenticationResponse> authenticate(@Valid @RequestBody AuthenticationRequest request) {
+        AuthenticationResponse response = authenticationService.authenticate(request);
         return ResponseEntity.ok(response);
     }
 }

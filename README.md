@@ -43,8 +43,8 @@ Identity Service отвечает за проверку email/password и выд
 ##  Request (e.g):
 ```json
     {
-      "email": "alexei@example.com",
-      "password": "MyStrongPassword123!"
+      "email": "alex@example.com",
+      "password": "StrongPassword123!"
     }
 ```
 ## Успешный внутренний ответ:
@@ -63,8 +63,8 @@ curl -i -X POST \
   "http://localhost:8083/internal/v1/auth/authenticate" \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "alexei@example.com",
-    "password": "MyStrongPassword123!"
+    "email": "alex@example.com",
+    "password": "StrongPassword123!"
   }'
 ```
 
@@ -74,7 +74,7 @@ curl -i -X POST \
   "http://localhost:8083/internal/v1/auth/authenticate" \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "alexei@example.com",
+    "email": "alex@example.com",
     "password": "WrongPassword123!"
   }'
 ```
