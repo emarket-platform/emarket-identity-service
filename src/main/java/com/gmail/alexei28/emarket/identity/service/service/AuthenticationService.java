@@ -33,7 +33,6 @@ import java.util.Locale;
  */
 @Service
 public class AuthenticationService {
-
     private final IdentityUserRepository identityUserRepository;
     private final PasswordEncoder passwordEncoder;
     private final LoginAttemptService loginAttemptService;
