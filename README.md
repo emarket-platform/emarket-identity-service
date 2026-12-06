@@ -60,8 +60,9 @@ Identity Service отвечает за проверку email/password и выд
 ## Успешный login:
 ```bash
 curl -i -X POST \
-  "http://localhost:8083/internal/v1/auth/authenticate" \
+  http://localhost:8083/internal/v1/identity/authenticate \
   -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
   -d '{
     "email": "alex@example.com",
     "password": "StrongPassword123!"
@@ -71,7 +72,7 @@ curl -i -X POST \
 ## Неправильный пароль:
 ```bash
 curl -i -X POST \
-  "http://localhost:8083/internal/v1/auth/authenticate" \
+  http://localhost:8083/internal/v1/identity/authenticate \
   -H "Content-Type: application/json" \
   -d '{
     "email": "alex@example.com",
